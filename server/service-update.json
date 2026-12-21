@@ -1,0 +1,30 @@
+[
+  {
+    "name": "טיפול לייזר",
+    "description": "טיפול לייזר להסרת שיער - המחיר לאזור אחד בלבד",
+    "price": 59,
+    "duration": 60,
+    "isActive": true
+  },
+  {
+    "name": "טיפול פנים",
+    "description": "טיפול פנים לניקוי, הזנה ורענון עור הפנים",
+    "price": 250,
+    "duration": 60,
+    "isActive": true
+  },
+  {
+    "name": "עיצוב גבות",
+    "description": "עיצוב וסידור הגבות בהתאמה למבנה הפנים",
+    "price": 300,
+    "duration": 90,
+    "isActive": true
+  },
+  {
+    "name": "החלקה אורגנית",
+    "description": " מתחיל מ250 תלוי באורך שיער - טיפול החלקה אורגנית לשיער",
+    "price": 250,
+    "duration": 60,
+    "isActive": true
+  }
+]
