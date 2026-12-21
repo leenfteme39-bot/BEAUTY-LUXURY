@@ -5,6 +5,7 @@ interface IUser {
   email: string;
   password: string;
   phone: string;
+  role: "customer" | "admin" ;
 }
 
 const userSchema = new Schema<IUser>({
@@ -25,6 +26,11 @@ const userSchema = new Schema<IUser>({
     type: String,
     required: true,
   },
+  role: {
+  type: String,
+  enum: ["customer", "admin"],
+  default: "customer",
+},
 });
 
 const User = mongoose.model<IUser>("User", userSchema);
