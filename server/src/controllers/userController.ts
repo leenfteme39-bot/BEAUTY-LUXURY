@@ -42,6 +42,7 @@ export const registerUser = async (req: Request, res: Response) => {
         fullName: newUser.fullName,
         email: newUser.email,
         phone: newUser.phone,
+  
       },
     });
 
@@ -99,6 +100,7 @@ export const loginUser = async (req: Request, res: Response) => {
         fullName: user.fullName,
         email: user.email,
         phone: user.phone,
+        role: user.role,
       },
     });
 
