@@ -1,13 +1,18 @@
+
 import { Request, Response, NextFunction } from "express";
 import jwt from "jsonwebtoken";
 
-interface AuthRequest extends Request {
-  userId?: string;
-  role?: "customer" | "admin";
+declare global {
+  namespace Express {
+    interface Request {
+      userId?: string;
+      role?: "customer" | "admin";
+    }
+  }
 }
 
 export const authMiddleware = (
-  req: AuthRequest,
+  req: Request,
   res: Response,
   next: NextFunction
 ) => {
@@ -23,23 +28,25 @@ export const authMiddleware = (
 
   try {
     const decoded = jwt.verify(token, process.env.JWT_SECRET!) as {
-  userId: string;
-  role: "customer" | "admin";
-};
+      userId: string;
+      role: "customer" | "admin";
+    };
 
-req.userId = decoded.userId;
-req.role = decoded.role;
+    req.userId = decoded.userId;
+    req.role = decoded.role;
 
     next();
-
   } catch (error) {
-    return res.status(401).json({
-      message: "Invalid or expired token",
-    });
-  }
+  console.error("JWT Verification Error:", error);
+
+  return res.status(401).json({
+    message: "Invalid or expired token",
+  });
+}
 };
+
 export const adminMiddleware = (
-  req: AuthRequest,
+  req: Request,
   res: Response,
   next: NextFunction
 ) => {
